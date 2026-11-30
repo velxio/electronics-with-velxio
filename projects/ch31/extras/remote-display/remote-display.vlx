@@ -6,7 +6,7 @@
  "boards": [
   {
    "id": "esp32",
-   "name": "ESP32 DevKit V1",
+   "name": "Station (ESP32 DevKit V1)",
    "boardKind": "esp32",
    "x": 40,
    "y": 40,
@@ -23,7 +23,7 @@
   },
   {
    "id": "esp32-2",
-   "name": "ESP32 DevKit V1",
+   "name": "Display (ESP32 DevKit V1)",
    "boardKind": "esp32",
    "x": 40,
    "y": 560,
