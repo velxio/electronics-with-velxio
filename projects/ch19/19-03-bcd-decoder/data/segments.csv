@@ -1,0 +1,11 @@
+digit,D,C,B,A,segments_lit
+0,0,0,0,0,abcdef
+1,0,0,0,1,bc
+2,0,0,1,0,abdeg
+3,0,0,1,1,abcdg
+4,0,1,0,0,bcfg
+5,0,1,0,1,acdfg
+6,0,1,1,0,acdefg
+7,0,1,1,1,abc
+8,1,0,0,0,abcdefg
+9,1,0,0,1,abcdfg

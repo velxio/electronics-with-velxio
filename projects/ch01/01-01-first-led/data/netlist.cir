@@ -1,0 +1,12 @@
+* Velxio netlist: 1.1 Light an LED from a battery
+V_B1 n0 B1_int DC 9
+R_B1_esr B1_int n1 1.5
+R_R1 n0 n2 1000
+V_D1_sense n2 D1_sense_mid DC 0
+D_D1 D1_sense_mid n1 LED_RED
+R_autopull_n0 n0 0 100Meg
+R_autopull_n1 n1 0 100Meg
+R_autopull_n2 n2 0 100Meg
+.model LED_RED D(Is=1e-20 N=1.7)
+.op
+.end

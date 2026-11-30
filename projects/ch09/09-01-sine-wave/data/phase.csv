@@ -1,0 +1,4 @@
+f_Hz,T_ms,t_generator_falls_ms,t_capacitor_falls_ms,shift_us,phase_deg,capacitor_peak_V,capacitor_over_generator
+500,2.000,7.0000,7.1483,148.26,26.69,2.6804,0.8935
+1000,1.000,4.5000,4.6254,125.42,45.15,2.1157,0.7052
+2000,0.500,4.7500,4.8383,88.27,63.56,1.3360,0.4453

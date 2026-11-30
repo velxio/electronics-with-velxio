@@ -1,0 +1,4 @@
+case,V_switch_V,V_LED_V,I_mA
+closed,0.000,1.808,7.1813
+open,7.600,1.400,0.0008
+LED shorted,0.000,0.000,8.9864

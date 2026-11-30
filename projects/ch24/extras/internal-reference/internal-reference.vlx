@@ -1,0 +1,94 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "24 The light module with the 1.1 V reference",
+ "exportedAt": "2026-11-30T13:42:10+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// The light module read with two references: 5 V and the internal 1.1 V.\n// After each change of reference, the first reading is thrown away.\n\nint readWith(uint8_t reference) {\n  analogReference(reference);\n  analogRead(A0);\n  delay(10);\n  return analogRead(A0);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int with5V = readWith(DEFAULT);\n  int with1V1 = readWith(INTERNAL);\n  Serial.print(with5V);\n  Serial.print(\" counts with 5 V, \");\n  Serial.print(with1V1);\n  Serial.println(\" counts with 1.1 V\");\n  delay(500);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "L1",
+   "metadataId": "photoresistor-sensor",
+   "type": "wokwi-photoresistor-sensor",
+   "x": 360,
+   "y": 160,
+   "properties": {
+    "lux": 500
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "L1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "L1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "L1",
+    "pinName": "AO",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "A0",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

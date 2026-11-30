@@ -1,0 +1,198 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "30.2 Controlling an LED from MQTT",
+ "exportedAt": "2026-11-30T15:21:40+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "Switch (ESP32 DevKit V1)",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino",
+   "libraries": [
+    "PubSubClient"
+   ]
+  },
+  {
+   "id": "esp32-2",
+   "name": "Light (ESP32 DevKit V1)",
+   "boardKind": "esp32",
+   "x": 560,
+   "y": 40,
+   "activeFileGroupId": "group-esp32-2",
+   "languageMode": "arduino",
+   "libraries": [
+    "PubSubClient"
+   ]
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// The switch board: a pushbutton on GPIO 18 works as a light switch.\n#include <WiFi.h>\n#include <PubSubClient.h>\n#define CODE \"ab12\"                 // the same code on both boards\n#define ROOT \"velxio-book/\" CODE\nconst int BUTTON = 18;\nWiFiClient net;\nPubSubClient mqtt(net);\nbool lightOn = false;               // the light's state, as it last reported\nint lastLevel = HIGH;               // released: the pull-up holds the pin high\n\nvoid onState(char* topic, byte* payload, unsigned int length) {\n  lightOn = String(payload, length) == \"on\";   // the light board's report\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  WiFi.begin(\"Velxio-GUEST\");       // Velxio's open network\n  while (WiFi.status() != WL_CONNECTED) delay(300);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setCallback(onState);        // runs for every message received\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    if (mqtt.connect(\"velxio-\" CODE \"-switch\"))      // the client ID\n      mqtt.subscribe(ROOT \"/led/state\");             // the light's report\n    Serial.printf(\"MQTT: state %d\\n\", mqtt.state());\n    if (!mqtt.connected()) delay(2000);\n  }\n  mqtt.loop();\n  int level = digitalRead(BUTTON);\n  if (level == LOW && lastLevel == HIGH) {         // a press: high to low\n    mqtt.publish(ROOT \"/led/set\", lightOn ? \"off\" : \"on\");  // the opposite\n    Serial.printf(\"TX %s\\n\", lightOn ? \"off\" : \"on\");\n  }\n  lastLevel = level;\n  delay(20);                        // one look every 20 ms ignores bounce\n}\n"
+   }
+  ],
+  "group-esp32-2": [
+   {
+    "name": "sketch.ino",
+    "content": "// The light board: an LED on GPIO 4 obeys \"on\" and \"off\" over MQTT.\n#include <WiFi.h>\n#include <PubSubClient.h>\n#define CODE \"ab12\"                 // the same code on both boards\n#define ROOT \"velxio-book/\" CODE\nconst int LED = 4;\nWiFiClient net;\nPubSubClient mqtt(net);\nbool ledOn = false;                 // the state the LED must show\n\nvoid report() { mqtt.publish(ROOT \"/led/state\", ledOn ? \"on\" : \"off\", true); }\n\nvoid onMessage(char* topic, byte* payload, unsigned int length) {\n  String cmd(payload, length);      // a copy of the payload, as text\n  cmd.trim();                       // without spaces or line ends\n  Serial.printf(\"RX [%s] %s\\n\", topic, cmd.c_str());\n  if (cmd == \"on\") ledOn = true;\n  if (cmd == \"off\") ledOn = false;  // anything else changes nothing\n  digitalWrite(LED, ledOn);\n  report();                         // the state answers every command\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  WiFi.begin(\"Velxio-GUEST\");       // Velxio's open network\n  while (WiFi.status() != WL_CONNECTED) delay(300);\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setCallback(onMessage);      // runs for every message received\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    if (mqtt.connect(\"velxio-\" CODE \"-light\"))       // the client ID\n      mqtt.subscribe(ROOT \"/led/set\", 1);            // QoS 1\n    Serial.printf(\"MQTT: state %d\\n\", mqtt.state());\n    if (mqtt.connected()) report(); else delay(2000);\n  }\n  mqtt.loop();                      // delivers messages, keeps the link alive\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "S1",
+   "metadataId": "pushbutton",
+   "type": "wokwi-pushbutton",
+   "x": 230,
+   "y": 140,
+   "properties": {
+    "color": "red",
+    "pressed": false
+   }
+  },
+  {
+   "id": "A1",
+   "metadataId": "instr-ammeter",
+   "type": "velxio-instr-ammeter",
+   "x": 760,
+   "y": 60,
+   "properties": {}
+  },
+  {
+   "id": "R1",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 860,
+   "y": 120,
+   "properties": {
+    "value": "220"
+   }
+  },
+  {
+   "id": "D1",
+   "metadataId": "led",
+   "type": "wokwi-led",
+   "x": 960,
+   "y": 200,
+   "properties": {
+    "color": "red"
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "18",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "S1",
+    "pinName": "1.l",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "S1",
+    "pinName": "2.l",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "esp32-2",
+    "pinName": "4",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "A1",
+    "pinName": "A+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "A1",
+    "pinName": "A-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32-2",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": "esp32"
+}

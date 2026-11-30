@@ -1,0 +1,10 @@
+Scanning...
+5 networks in 3183 ms
+ #  SSID                ch  RSSI  security
+ 1  Velxio-GUEST         6   -20  open
+ 2  Wokwi-GUEST         11   -22  open
+ 3  PICSimLabWifi        1   -25  open
+ 4  Espressif            5   -30  open
+ 5  MasseyWifi          10   -40  open
+
+(velxio.dev, 2026-11-30: two scans, 3183 and 3186 ms, the same strengths; expected 3180 ms = 5 x 300 + 6 x 100 + 3 x 360)

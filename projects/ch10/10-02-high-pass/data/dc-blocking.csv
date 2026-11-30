@@ -1,0 +1,7 @@
+quantity,VM2_input,VM1_output
+max_last_period_V,2.9961,0.7098
+min_last_period_V,1.0039,-0.7098
+RMS_shown,2.121 V,503.28 mV
+pp_shown,2.000 V,1.424 V
+DC_shown,2.000 V,36.56 µV
+scope_V_per_div_auto,0.5,0.5

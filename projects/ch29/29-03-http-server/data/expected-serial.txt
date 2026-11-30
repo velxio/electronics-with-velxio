@@ -1,0 +1,4 @@
+Server ready: http://10.13.37.42/
+/ from 10.13.37.1: 200, 109 bytes
+/on from 10.13.37.1: 200, 108 bytes
+/off from 10.13.37.1: 200, 109 bytes

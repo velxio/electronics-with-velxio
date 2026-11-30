@@ -1,0 +1,9 @@
+Status: 6 ... 0 ... 3 (connected)
+Network Velxio-GUEST, channel 6, -20 dBm
+Access point (BSSID) 42:13:37:55:AA:01
+This board (MAC)     24:0A:C4:00:01:10
+IP address  10.13.37.42
+Subnet mask 255.255.255.0
+Gateway     10.13.37.1
+DNS server  10.13.37.1
+Still connected: -20 dBm (every 5 s)

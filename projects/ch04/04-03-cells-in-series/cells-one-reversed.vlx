@@ -1,0 +1,233 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "4.3 Cells in series (B2 reversed)",
+ "exportedAt": "2026-11-30T15:22:53+00:00",
+ "boards": [],
+ "fileGroups": {},
+ "components": [
+  {
+   "id": "B1",
+   "metadataId": "battery-aa",
+   "type": "wokwi-battery-aa",
+   "x": 80,
+   "y": 40,
+   "properties": {}
+  },
+  {
+   "id": "B2",
+   "metadataId": "battery-aa",
+   "type": "wokwi-battery-aa",
+   "x": 80,
+   "y": 180,
+   "properties": {}
+  },
+  {
+   "id": "B3",
+   "metadataId": "battery-aa",
+   "type": "wokwi-battery-aa",
+   "x": 80,
+   "y": 320,
+   "properties": {}
+  },
+  {
+   "id": "A1",
+   "metadataId": "instr-ammeter",
+   "type": "velxio-instr-ammeter",
+   "x": 280,
+   "y": 20,
+   "properties": {}
+  },
+  {
+   "id": "R1",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 460,
+   "y": 180,
+   "properties": {
+    "value": "1k"
+   }
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 640,
+   "y": 180,
+   "properties": {}
+  },
+  {
+   "id": "VM2",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": -120,
+   "y": 180,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "B3",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "B2",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "B2",
+    "pinName": "−",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "B1",
+    "pinName": "−",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "B1",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "A1",
+    "pinName": "A+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "A1",
+    "pinName": "A-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "B3",
+    "pinName": "−",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "B1",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "B3",
+    "pinName": "−",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "B2",
+    "pinName": "−",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "B2",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  }
+ ],
+ "activeBoardId": null
+}

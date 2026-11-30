@@ -1,0 +1,28 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "29.2 Connecting to a network",
+ "exportedAt": "2026-11-30T14:21:21+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// Connecting to a network, adapted from the gallery's \"ESP32 WiFi Connect\".\n// Joins Velxio's open network and prints what the network gave the board.\n#include <WiFi.h>\n\nconst char* ssid = \"Velxio-GUEST\";   // the network's name (SSID)\nconst char* password = \"\";           // an open network has no password\nunsigned long last = 0;              // when we last checked the link\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(ssid, password);        // look for the network and join it\n  Serial.print(\"Status:\");\n  while (WiFi.status() != WL_CONNECTED) {\n    Serial.printf(\" %d\", WiFi.status());  // 6: joining; 0: waiting for an IP\n    delay(250);\n  }\n  Serial.println(\" 3 (connected)\");\n  Serial.printf(\"Network %s, channel %d, %d dBm\\n\", WiFi.SSID().c_str(),\n                (int)WiFi.channel(), (int)WiFi.RSSI());\n  Serial.printf(\"Access point (BSSID) %s\\n\", WiFi.BSSIDstr().c_str());\n  Serial.printf(\"This board (MAC)     %s\\n\", WiFi.macAddress().c_str());\n  Serial.print(\"IP address  \"); Serial.println(WiFi.localIP());\n  Serial.print(\"Subnet mask \"); Serial.println(WiFi.subnetMask());\n  Serial.print(\"Gateway     \"); Serial.println(WiFi.gatewayIP());\n  Serial.print(\"DNS server  \"); Serial.println(WiFi.dnsIP());\n}\n\nvoid loop() {\n  if (millis() - last >= 5000) {     // every 5 s, without delay()\n    last = millis();\n    if (WiFi.status() == WL_CONNECTED) {\n      Serial.printf(\"Still connected: %d dBm\\n\", (int)WiFi.RSSI());\n    } else {\n      Serial.println(\"Link lost: reconnecting...\");\n      WiFi.reconnect();\n    }\n  }\n}\n"
+   }
+  ]
+ },
+ "components": [],
+ "wires": [],
+ "activeBoardId": "esp32"
+}

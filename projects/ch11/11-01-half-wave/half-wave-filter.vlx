@@ -1,0 +1,259 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "11.1 Half-wave rectifier with a filter capacitor",
+ "exportedAt": "2026-11-30T14:49:24+00:00",
+ "boards": [],
+ "fileGroups": {},
+ "components": [
+  {
+   "id": "G1",
+   "metadataId": "signal-generator",
+   "type": "wokwi-signal-generator",
+   "x": 60,
+   "y": 200,
+   "properties": {
+    "frequency": 50,
+    "amplitude": 3.0,
+    "waveform": "sine",
+    "offset": 0
+   }
+  },
+  {
+   "id": "D1",
+   "metadataId": "diode-1n4007",
+   "type": "wokwi-diode-1n4007",
+   "x": 230,
+   "y": 100,
+   "properties": {}
+  },
+  {
+   "id": "A1",
+   "metadataId": "instr-ammeter",
+   "type": "velxio-instr-ammeter",
+   "x": 370,
+   "y": 60,
+   "properties": {}
+  },
+  {
+   "id": "R1",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 520,
+   "y": 220,
+   "properties": {
+    "value": "1k"
+   }
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 660,
+   "y": 220,
+   "properties": {}
+  },
+  {
+   "id": "VM2",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 230,
+   "y": 320,
+   "properties": {}
+  },
+  {
+   "id": "C1",
+   "metadataId": "capacitor-electrolytic",
+   "type": "velxio-capacitor-electrolytic",
+   "x": 600,
+   "y": 340,
+   "properties": {
+    "value": "100u",
+    "voltage": "25"
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "G1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "A1",
+    "pinName": "A+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "A1",
+    "pinName": "A-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "G1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "C1",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w10",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "C1",
+    "pinName": "−",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": null
+}

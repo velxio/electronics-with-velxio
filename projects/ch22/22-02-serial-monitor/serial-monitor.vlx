@@ -1,0 +1,28 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "22.2 Messages on the serial monitor",
+ "exportedAt": "2026-11-30T14:20:00+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// Messages on the serial monitor\n// The Uno says hello once, then sends a numbered message every second.\n\nunsigned long count = 0;    // how many messages we have sent\n\nvoid setup() {\n  pinMode(13, OUTPUT);      // the L LED will mark each message\n  Serial.begin(9600);       // start the serial port at 9600 baud\n  Serial.println(\"Hello from the Arduino Uno!\");\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);   // LED on while we hand over a message\n  Serial.print(\"Message \");\n  Serial.print(count);\n  Serial.print(\" at \");\n  Serial.print(millis());\n  Serial.println(\" ms\");\n  digitalWrite(13, LOW);    // LED off: the text is on its way\n  count = count + 1;\n  delay(1000);              // wait one second\n}\n"
+   }
+  ]
+ },
+ "components": [],
+ "wires": [],
+ "activeBoardId": "arduino-uno"
+}

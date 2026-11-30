@@ -1,0 +1,156 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "27.3 Moving a servo",
+ "exportedAt": "2026-11-30T14:56:03+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// Moving a servo: the knob on A0 sets the angle of the servo on pin 9.\n#include <Servo.h>\n\nServo arm;                    // one servo, on any pin\n\nvoid setup() {\n  Serial.begin(9600);\n  arm.attach(9);              // pulses of 544 to 2400 us on pin 9\n}\n\nvoid loop() {\n  int raw = analogRead(A0);                // 0 to 1023\n  int angle = map(raw, 0, 1023, 0, 180);   // 0 to 180 degrees\n  arm.write(angle);\n  Serial.print(\"angle \");\n  Serial.print(angle);\n  Serial.print(\"  pulse \");\n  Serial.print(arm.readMicroseconds());\n  Serial.println(\" us\");\n  delay(100);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "SV1",
+   "metadataId": "servo",
+   "type": "wokwi-servo",
+   "x": 430,
+   "y": 110,
+   "properties": {}
+  },
+  {
+   "id": "P1",
+   "metadataId": "potentiometer",
+   "type": "wokwi-potentiometer",
+   "x": 210,
+   "y": 330,
+   "properties": {
+    "value": 512
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "9",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "SV1",
+    "pinName": "PWM",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "SV1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "SV1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "P1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "P1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "P1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "A0",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

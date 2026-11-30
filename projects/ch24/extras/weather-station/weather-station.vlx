@@ -1,0 +1,158 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "24 Weather station: light and temperature",
+ "exportedAt": "2026-11-30T13:42:45+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// Weather station, step 1: light on A0 and temperature on A1.\n// L1 is the light module, whose count falls as the light rises; T1 is the NTC module.\n\nconst float BETA = 3950.0;  // the NTC's beta constant, in kelvins\nconst float T0 = 298.15;    // 25 degrees Celsius, in kelvins\nconst int DARK = 1013;      // light count at 0 lux, measured once\nconst int BRIGHT = 88;      // light count at 1000 lux, measured once\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int light = analogRead(A0);\n  int raw = analogRead(A1);\n  // DARK is the larger count, so map() runs backward: 0 % dark, 100 % bright.\n  int level = constrain(map(light, DARK, BRIGHT, 0, 100), 0, 100);\n  float ratio = raw / (1023.0 - raw);   // R_NTC / 10 kOhm\n  float kelvin = 1.0 / (1.0 / T0 + log(ratio) / BETA);\n  Serial.print(\"light \");\n  Serial.print(light);\n  Serial.print(\" (\");\n  Serial.print(level);\n  Serial.print(\" %)  temperature \");\n  Serial.print(kelvin - 273.15, 1);\n  Serial.println(\" C\");\n  delay(1000);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "L1",
+   "metadataId": "photoresistor-sensor",
+   "type": "wokwi-photoresistor-sensor",
+   "x": 360,
+   "y": 120,
+   "properties": {
+    "lux": 500
+   }
+  },
+  {
+   "id": "T1",
+   "metadataId": "ntc-temperature-sensor",
+   "type": "wokwi-ntc-temperature-sensor",
+   "x": 360,
+   "y": 300,
+   "properties": {
+    "temperature": 25
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "L1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "L1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "L1",
+    "pinName": "AO",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "A0",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "T1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "T1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "T1",
+    "pinName": "OUT",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "A1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

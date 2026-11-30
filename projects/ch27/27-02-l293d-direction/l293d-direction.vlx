@@ -1,0 +1,329 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "27.2 Direction and speed with an L293D",
+ "exportedAt": "2026-11-30T14:55:48+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// Direction and speed with an L293D. The knob on A0 is a throttle:\n// centre = stop, right = forward, left = backward, faster further out.\nconst int EN = 9;     // L293D EN1: the PWM duty sets the speed\nconst int IN1 = 7;    // IN1 and IN2 set the direction\nconst int IN2 = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(EN, OUTPUT);\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n}\n\nvoid loop() {\n  int knob = analogRead(A0) - 512;           // -512 to 511\n  int speed = min(abs(knob) / 2, 255);       // 0 to 255\n  if (speed < 10) speed = 0;                 // a dead band at the centre\n  bool forward = knob > 0;\n  digitalWrite(IN1, speed > 0 && forward);   // forward:  IN1 high, IN2 low\n  digitalWrite(IN2, speed > 0 && !forward);  // backward: IN1 low, IN2 high\n  analogWrite(EN, speed);                    // EN low: the motor coasts\n  Serial.print(speed == 0 ? \"stop \" : forward ? \"forward \" : \"backward \");\n  Serial.println(speed);\n  delay(100);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "P1",
+   "metadataId": "potentiometer",
+   "type": "wokwi-potentiometer",
+   "x": 210,
+   "y": 330,
+   "properties": {
+    "value": 512
+   }
+  },
+  {
+   "id": "U1",
+   "metadataId": "motor-driver-l293d",
+   "type": "velxio-motor-driver-l293d",
+   "x": 420,
+   "y": 140,
+   "properties": {}
+  },
+  {
+   "id": "M1",
+   "metadataId": "pro-dc-motor",
+   "type": "pro-dc-motor",
+   "x": 660,
+   "y": 40,
+   "properties": {}
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 800,
+   "y": 150,
+   "properties": {}
+  },
+  {
+   "id": "V1",
+   "metadataId": "power-supply",
+   "type": "power-supply",
+   "x": 660,
+   "y": 330,
+   "properties": {
+    "mode": "dc",
+    "voltage": 9,
+    "currentLimit": 1,
+    "frequency": 50
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "P1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "P1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "P1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "A0",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "9",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "U1",
+    "pinName": "EN1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "7",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "U1",
+    "pinName": "IN1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "8",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "U1",
+    "pinName": "IN2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "U1",
+    "pinName": "VCC1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "V1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "U1",
+    "pinName": "VCC2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "U1",
+    "pinName": "GND.1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w10",
+   "start": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.3",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w11",
+   "start": {
+    "componentId": "U1",
+    "pinName": "OUT1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "M1",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w12",
+   "start": {
+    "componentId": "U1",
+    "pinName": "OUT2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "M1",
+    "pinName": "-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w13",
+   "start": {
+    "componentId": "U1",
+    "pinName": "OUT1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w14",
+   "start": {
+    "componentId": "U1",
+    "pinName": "OUT2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

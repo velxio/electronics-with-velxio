@@ -1,0 +1,246 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "28.3 Two ADC channels",
+ "exportedAt": "2026-11-30T15:10:02+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// Two ADC channels: potentiometers on GPIO 34 and 35, read with\n// 12 bits. Prints each count and the voltage it stands for.\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12);            // counts from 0 to 4095\n}\n\nvoid loop() {\n  int ch1 = analogRead(34);            // P1's wiper\n  int ch2 = analogRead(35);            // P2's wiper\n  float v1 = ch1 * 3.3 / 4095.0;       // the count back in volts\n  float v2 = ch2 * 3.3 / 4095.0;\n  Serial.printf(\"CH1=%4d %.3fV  CH2=%4d %.3fV\\n\", ch1, v1, ch2, v2);\n  delay(500);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "P1",
+   "metadataId": "potentiometer",
+   "type": "wokwi-potentiometer",
+   "x": 330,
+   "y": 70,
+   "properties": {
+    "value": 512
+   }
+  },
+  {
+   "id": "P2",
+   "metadataId": "potentiometer",
+   "type": "wokwi-potentiometer",
+   "x": 330,
+   "y": 220,
+   "properties": {
+    "value": 256
+   }
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 470,
+   "y": 70,
+   "properties": {}
+  },
+  {
+   "id": "VM2",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 470,
+   "y": 220,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "P1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "P1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "P1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "34",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "P2",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "P2",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "P2",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "35",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "P1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "P2",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w10",
+   "start": {
+    "componentId": "VM2",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": "esp32"
+}

@@ -1,0 +1,28 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "24 The six PWM pins at analogWrite 64",
+ "exportedAt": "2026-11-30T13:42:13+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// The six PWM pins of the Uno at the same value, to compare them on the scope.\nvoid setup() {\n  analogWrite(3, 64);\n  analogWrite(5, 64);\n  analogWrite(6, 64);\n  analogWrite(9, 64);\n  analogWrite(10, 64);\n  analogWrite(11, 64);\n}\n\nvoid loop() {\n}\n"
+   }
+  ]
+ },
+ "components": [],
+ "wires": [],
+ "activeBoardId": "arduino-uno"
+}

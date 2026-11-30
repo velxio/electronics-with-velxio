@@ -1,0 +1,28 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "29 extra · An HTTP client",
+ "exportedAt": "2026-11-30T14:21:22+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// Fetching a page from the internet: the ESP32 as an HTTP client.\n#include <WiFi.h>\n#include <HTTPClient.h>\n\nconst char* ssid = \"Velxio-GUEST\";   // Velxio's open network\nconst char* password = \"\";           // an open network has no password\nconst char* url = \"http://example.com/\";\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.begin(ssid, password);\n  while (WiFi.status() != WL_CONNECTED) delay(250);\n  Serial.printf(\"Connected as %s\\n\", WiFi.localIP().toString().c_str());\n\n  HTTPClient http;\n  http.begin(url);                   // the host, port 80, and the path /\n  int code = http.GET();             // send the request, read the status line\n  Serial.printf(\"GET %s -> %d\\n\", url, code);\n  if (code > 0) {                    // a negative code: no connection\n    String page = http.getString();  // the body of the response\n    int a = page.indexOf(\"<title>\");\n    int b = page.indexOf(\"</title>\");\n    Serial.printf(\"%d bytes, title: %s\\n\", (int)page.length(),\n                  page.substring(a + 7, b).c_str());\n  }\n  http.end();                        // close the connection\n}\n\nvoid loop() {}\n"
+   }
+  ]
+ },
+ "components": [],
+ "wires": [],
+ "activeBoardId": "esp32"
+}

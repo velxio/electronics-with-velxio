@@ -1,0 +1,700 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "31 The station and a remote display",
+ "exportedAt": "2026-11-30T14:45:05+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino",
+   "libraries": [
+    "Adafruit BMP280 Library",
+    "Adafruit Unified Sensor",
+    "Adafruit BusIO",
+    "Adafruit SSD1306",
+    "Adafruit GFX Library",
+    "PubSubClient"
+   ]
+  },
+  {
+   "id": "esp32-2",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 560,
+   "activeFileGroupId": "group-esp32-2",
+   "languageMode": "arduino",
+   "libraries": [
+    "Adafruit BMP280 Library",
+    "Adafruit Unified Sensor",
+    "Adafruit BusIO",
+    "Adafruit SSD1306",
+    "Adafruit GFX Library",
+    "PubSubClient"
+   ]
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// The weather station's main file: the shared readings and the timing.\n#include <WiFi.h>\n#include <Wire.h>\n\nconst char* ssid = \"Velxio-GUEST\";       // Velxio's open network\nconst char* password = \"\";               // an open network has no password\nconst unsigned long SENSE_MS = 2000;     // read, show, and print\nconst unsigned long RETRY_MS = 5000;     // look after the network\nconst unsigned long PUBLISH_MS = 10000;  // publish over MQTT\nunsigned long lastSense = 0, lastRetry = 0, lastPublish = 0;\nfloat lux = 0, celsius = 0, hpa = 0;     // the latest readings\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(21, 22);                    // the I2C bus: SDA, SCL\n  sensorsBegin();\n  displayBegin();\n  WiFi.begin(ssid, password);            // joins in the background\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (now - lastSense >= SENSE_MS) {     // task 1: read and show\n    lastSense += SENSE_MS;\n    sensorsRead();\n    displayShow();\n    Serial.printf(\"%lu ms: %.0f lux, %.1f C, %.2f hPa\\n\", now, lux, celsius, hpa);\n  }\n  if (now - lastRetry >= RETRY_MS) {     // task 2: the network\n    lastRetry += RETRY_MS;\n    webCheck();                          // start the web server once\n    mqttCheck();                         // connect to the broker if needed\n  }\n  if (now - lastPublish >= PUBLISH_MS) { // task 3: publish\n    lastPublish += PUBLISH_MS;\n    mqttPublish();\n  }\n  webHandle();                           // task 4: answer a browser\n  mqttHandle();                          // task 5: keep MQTT alive\n}\n"
+   },
+   {
+    "name": "display.ino",
+    "content": "// Display: a 128 x 64 OLED (SSD1306) on the I2C bus, at address 0x3C.\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);  // -1: no reset pin\nbool oledOk = false;\n\nvoid displayBegin() {\n  oledOk = oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  if (!oledOk) Serial.println(\"No OLED at 0x3C: check SDA and SCL\");\n}\n\nvoid displayShow() {\n  if (!oledOk) return;\n  oled.clearDisplay();                   // draw in the ESP32's own memory\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(2);                   // 12 x 16 pixels per character\n  oled.setCursor(0, 0);\n  oled.printf(\"%.1f C\", celsius);\n  oled.setTextSize(1);                   // 6 x 8 pixels per character\n  oled.setCursor(0, 24);\n  oled.printf(\"Light    %7.0f lux\\n\", lux);\n  oled.printf(\"Pressure %7.2f hPa\\n\", hpa);\n  oled.setCursor(0, 56);\n  if (WiFi.status() == WL_CONNECTED) oled.print(WiFi.localIP());\n  else oled.print(\"Wi-Fi: joining...\");\n  oled.display();                        // send the picture: 1024 bytes\n}\n"
+   },
+   {
+    "name": "mqtt.ino",
+    "content": "// MQTT: publishes each reading to a public broker, and a status with a last will.\n#include <PubSubClient.h>\n\n#define CODE \"ab12\"                        // change ab12 to a code of your own\n#define ROOT \"velxio-book/\" CODE           // the start of every topic\nWiFiClient net;                            // the TCP connection\nPubSubClient mqtt(net);                    // MQTT on top of it\n\nvoid mqttCheck() {                         // every RETRY_MS\n  if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setSocketTimeout(2);                // wait 2 s at most, not 15\n  if (mqtt.connect(\"velxio-\" CODE \"-station\",              // the client ID\n                   ROOT \"/status\", 1, true, \"offline\")) {   // the last will\n    mqtt.publish(ROOT \"/status\", \"online\", true);\n    Serial.println(\"MQTT: connected\");\n  } else {\n    Serial.printf(\"MQTT: failed, state %d\\n\", mqtt.state());\n  }\n}\n\nvoid publishValue(const char* name, float value, int decimals) {\n  String topic = String(ROOT \"/weather/\") + name;\n  String text = String(value, decimals);\n  mqtt.publish(topic.c_str(), text.c_str(), true);   // true: retained\n  Serial.printf(\"  %s %s\\n\", topic.c_str(), text.c_str());\n}\n\nvoid mqttPublish() {                       // every PUBLISH_MS\n  if (!mqtt.connected()) return;\n  publishValue(\"temperature\", celsius, 1);\n  publishValue(\"light\", lux, 0);\n  publishValue(\"pressure\", hpa, 2);\n}\n\nvoid mqttHandle() {                        // every pass of loop()\n  if (mqtt.connected()) mqtt.loop();       // keep-alive, incoming messages\n}\n"
+   },
+   {
+    "name": "sensors.ino",
+    "content": "// Sensors: light on GPIO 34 (L1), temperature on GPIO 35 (T1),\n// and pressure from the BMP280 on the I2C bus.\n#include <Adafruit_BMP280.h>\n\nconst int LIGHT_PIN = 34, TEMP_PIN = 35; // ADC1 pins: they work with Wi-Fi on\nconst float RL10 = 15000.0, GAMMA = 0.6; // the LDR: ohms at 10 lux, and its slope\nconst float BETA = 3950.0, T25 = 298.15; // beta, and 25 C in kelvins\nAdafruit_BMP280 bmp;                     // at address 0x76\nbool bmpOk = false;\n\nvoid sensorsBegin() {\n  analogSetAttenuation(ADC_11db);        // 0 to about 3.1 V, the default\n  bmpOk = bmp.begin(0x76);               // false if no chip answers\n  if (!bmpOk) Serial.println(\"No BMP280 at 0x76: check SDA and SCL\");\n}\n\nfloat average(int pin) {                 // 16 readings tame the noise\n  long sum = 0;\n  for (int i = 0; i < 16; i++) sum += analogReadMilliVolts(pin);\n  return sum / 16.0;                     // in millivolts\n}\n\nvoid sensorsRead() {\n  float v = average(LIGHT_PIN);          // undo the divider, then the law\n  float r = 10000.0 * v / (3300.0 - v);  // the LDR, in ohms\n  lux = 10.0 * pow(RL10 / r, 1.0 / GAMMA);\n  float t = average(TEMP_PIN);           // undo the divider, then beta\n  float ratio = t / (3300.0 - t);        // R_NTC / 10 kOhm\n  celsius = 1.0 / (1.0 / T25 + log(ratio) / BETA) - 273.15;\n  if (bmpOk) hpa = bmp.readPressure() / 100.0;  // pascals to hPa\n}\n"
+   },
+   {
+    "name": "web.ino",
+    "content": "// Web server: the readings as a page (/) and as JSON data (/data).\n#include <WebServer.h>\n\nWebServer server(80);                    // HTTP listens on port 80\nbool webStarted = false;\n\nvoid sendPage() {                        // the page reloads itself every 10 s\n  String html = \"<html><head><meta http-equiv=\\\"refresh\\\" content=\\\"10\\\">\";\n  html += \"<title>Weather station</title></head><body><h1>Weather station</h1>\";\n  html += \"<p>Temperature: \" + String(celsius, 1) + \" &deg;C</p>\";\n  html += \"<p>Light: \" + String(lux, 0) + \" lux</p>\";\n  html += \"<p>Pressure: \" + String(hpa, 2) + \" hPa</p>\";\n  html += \"<p>Up for \" + String(millis() / 1000) + \" s</p></body></html>\";\n  server.send(200, \"text/html\", html);\n}\n\nvoid sendData() {                        // the same readings, for programs\n  String json = \"{\\\"temperature\\\":\" + String(celsius, 1) + \",\\\"light\\\":\" +\n                String(lux, 0) + \",\\\"pressure\\\":\" + String(hpa, 2) + \"}\";\n  server.send(200, \"application/json\", json);\n}\n\nvoid webCheck() {                        // every RETRY_MS: start it once\n  if (webStarted || WiFi.status() != WL_CONNECTED) return;\n  server.on(\"/\", sendPage);\n  server.on(\"/data\", sendData);\n  server.begin();\n  webStarted = true;\n  Serial.printf(\"Web page: http://%s/\\n\", WiFi.localIP().toString().c_str());\n}\n\nvoid webHandle() {                       // every pass of loop()\n  if (webStarted) server.handleClient();\n}\n"
+   }
+  ],
+  "group-esp32-2": [
+   {
+    "name": "sketch.ino",
+    "content": "// Remote display: a second ESP32 shows the station's readings, from the broker.\n#include <WiFi.h>\n#include <PubSubClient.h>\n#include <Adafruit_SSD1306.h>\n#define CODE \"ab12\"                      // the code of the station to follow\n#define ROOT \"velxio-book/\" CODE\n\nWiFiClient net;\nPubSubClient mqtt(net);\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nString reading[4] = {\"--\", \"--\", \"--\", \"--\"};\nconst char* NAME[4] = {\"/status\", \"/temperature\", \"/light\", \"/pressure\"};\nunsigned long lastTry = 0;\n\nvoid onMessage(char* topic, byte* payload, unsigned int length) {\n  String value;\n  for (unsigned int i = 0; i < length; i++) value += (char)payload[i];\n  for (int k = 0; k < 4; k++) if (String(topic).endsWith(NAME[k])) reading[k] = value;\n  oled.clearDisplay();\n  oled.setCursor(0, 0);\n  oled.printf(\"%s %s\\n\\n%s C\\n%s lux\\n%s hPa\", CODE, reading[0].c_str(),\n              reading[1].c_str(), reading[2].c_str(), reading[3].c_str());\n  oled.display();\n}\n\nvoid setup() {\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);  // starts the I2C bus too\n  oled.setTextColor(SSD1306_WHITE);\n  WiFi.begin(\"Velxio-GUEST\");              // Velxio's open network\n  mqtt.setServer(\"broker.hivemq.com\", 1883);\n  mqtt.setCallback(onMessage);             // called for every message\n}\n\nvoid loop() {\n  bool due = millis() - lastTry >= 5000;   // retry every 5 s, no delay()\n  if (!mqtt.connected() && WiFi.status() == WL_CONNECTED && due) {\n    lastTry = millis();\n    if (mqtt.connect(\"velxio-\" CODE \"-display\")) mqtt.subscribe(ROOT \"/#\");\n  }\n  mqtt.loop();\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "L1",
+   "metadataId": "photoresistor-sensor",
+   "type": "wokwi-photoresistor-sensor",
+   "x": 300,
+   "y": 40,
+   "properties": {
+    "lux": 500
+   }
+  },
+  {
+   "id": "R3",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 520,
+   "y": 50,
+   "properties": {
+    "value": "1k"
+   }
+  },
+  {
+   "id": "C1",
+   "metadataId": "capacitor",
+   "type": "wokwi-capacitor",
+   "x": 640,
+   "y": 110,
+   "properties": {
+    "value": "100n"
+   }
+  },
+  {
+   "id": "T1",
+   "metadataId": "ntc-temperature-sensor",
+   "type": "wokwi-ntc-temperature-sensor",
+   "x": 300,
+   "y": 280,
+   "properties": {
+    "temperature": 25
+   }
+  },
+  {
+   "id": "C2",
+   "metadataId": "capacitor",
+   "type": "wokwi-capacitor",
+   "x": 480,
+   "y": 300,
+   "properties": {
+    "value": "100n"
+   }
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 420,
+   "y": 150,
+   "properties": {}
+  },
+  {
+   "id": "VM2",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 740,
+   "y": 170,
+   "properties": {}
+  },
+  {
+   "id": "VM3",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 580,
+   "y": 300,
+   "properties": {}
+  },
+  {
+   "id": "BMP1",
+   "metadataId": "bmp280",
+   "type": "velxio-bmp280",
+   "x": 300,
+   "y": 420,
+   "properties": {
+    "temperature": 25,
+    "pressure": 1013.25
+   }
+  },
+  {
+   "id": "OLED1",
+   "metadataId": "ssd1306-i2c-4pin",
+   "type": "velxio-ssd1306-i2c-4pin",
+   "x": 470,
+   "y": 420,
+   "properties": {}
+  },
+  {
+   "id": "OLED2",
+   "metadataId": "ssd1306-i2c-4pin",
+   "type": "velxio-ssd1306-i2c-4pin",
+   "x": 470,
+   "y": 700,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "L1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "L1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "L1",
+    "pinName": "AO",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R3",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "R3",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "34",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "C1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "34",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "C1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "T1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "T1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "T1",
+    "pinName": "OUT",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "35",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w10",
+   "start": {
+    "componentId": "C2",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "35",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w11",
+   "start": {
+    "componentId": "C2",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w12",
+   "start": {
+    "componentId": "L1",
+    "pinName": "AO",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w13",
+   "start": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w14",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "34",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w15",
+   "start": {
+    "componentId": "VM2",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w16",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "35",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM3",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w17",
+   "start": {
+    "componentId": "VM3",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w18",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w19",
+   "start": {
+    "componentId": "BMP1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w20",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "21",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "SDA",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w21",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "22",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "SCL",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w22",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "OLED1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w23",
+   "start": {
+    "componentId": "OLED1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w24",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "21",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "OLED1",
+    "pinName": "SDA",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w25",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "22",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "OLED1",
+    "pinName": "SCL",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w26",
+   "start": {
+    "componentId": "esp32-2",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "OLED2",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w27",
+   "start": {
+    "componentId": "OLED2",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32-2",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w28",
+   "start": {
+    "componentId": "esp32-2",
+    "pinName": "21",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "OLED2",
+    "pinName": "SDA",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w29",
+   "start": {
+    "componentId": "esp32-2",
+    "pinName": "22",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "OLED2",
+    "pinName": "SCL",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  }
+ ],
+ "activeBoardId": "esp32"
+}

@@ -1,0 +1,6 @@
+event,switch_prints,light_prints,D1,led_state
+Run,MQTT: state 0,MQTT: state 0,off,off
+press S1,TX on,RX [velxio-book/ab12/led/set] on,lit,on
+press S1,TX off,RX [velxio-book/ab12/led/set] off,off,off
+publish on from the web client,,RX [velxio-book/ab12/led/set] on,lit,on
+press S1,TX off,RX [velxio-book/ab12/led/set] off,off,off

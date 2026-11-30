@@ -1,0 +1,6 @@
+ssid,channel,center_MHz,configured_dBm,power_uW,bssid,free_space_m_from_100mW
+Velxio-GUEST,6,2437,-20,10.000,42:13:37:55:AA:01,0.98
+Wokwi-GUEST,11,2462,-22,6.310,42:13:37:55:AA:02,1.22
+PICSimLabWifi,1,2412,-25,3.162,10:01:00:C4:0A:56,1.76
+Espressif,5,2432,-30,1.000,10:01:00:C4:0A:51,3.10
+MasseyWifi,10,2457,-40,0.100,10:01:00:C4:0A:52,9.71

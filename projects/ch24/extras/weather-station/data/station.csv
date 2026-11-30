@@ -1,0 +1,5 @@
+lux,T_C,A0_V,A0_count,A1_V,A1_count,printed
+0,5,4.95050,1013,3.60819,738,light 1013 (0 %)  temperature 5.0 C
+100,15,1.36835,280,3.06480,627,light 280 (79 %)  temperature 15.0 C
+500,25,0.62728,128,2.50000,512,light 128 (95 %)  temperature 25.0 C
+1000,35,0.43230,88,1.97071,403,light 88 (100 %)  temperature 35.0 C

@@ -1,0 +1,267 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "27.1 Fan speed with PWM",
+ "exportedAt": "2026-11-30T14:55:09+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// Temperature-controlled fan: the shape of a thousand real projects.\n//\n// The MOSFET does the switching -- an Arduino pin can source about 20 mA and\n// a motor wants far more, so the gate goes to the pin and the motor to the\n// drain.\n#define GATE 9\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(GATE, OUTPUT);\n}\n\nvoid loop() {\n  // Stand in for a sensor until you wire one: sweep up, then back down.\n  for (int duty = 0; duty <= 255; duty += 15) {\n    analogWrite(GATE, duty);\n    Serial.print(\"duty \");\n    Serial.print(duty);\n    Serial.print(\"  ->  \");\n    Serial.print(map(duty, 0, 255, 0, 100));\n    Serial.println(\"%\");\n    delay(400);\n  }\n  for (int duty = 255; duty >= 0; duty -= 15) {\n    analogWrite(GATE, duty);\n    delay(400);\n  }\n\n  // Below a certain duty a real motor will not start at all, only hum. Try\n  // analogWrite(GATE, 20) and watch how long it takes to get going.\n  analogWrite(GATE, 0);\n  delay(1500);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "V1",
+   "metadataId": "power-supply",
+   "type": "power-supply",
+   "x": 560,
+   "y": 300,
+   "properties": {
+    "mode": "dc",
+    "voltage": 5,
+    "currentLimit": 3,
+    "frequency": 50
+   }
+  },
+  {
+   "id": "M1",
+   "metadataId": "pro-dc-motor",
+   "type": "pro-dc-motor",
+   "x": 400,
+   "y": 20,
+   "properties": {}
+  },
+  {
+   "id": "D1",
+   "metadataId": "diode-1n5817",
+   "type": "wokwi-diode-1n5817",
+   "x": 560,
+   "y": 90,
+   "properties": {}
+  },
+  {
+   "id": "Q1",
+   "metadataId": "mosfet-irf540",
+   "type": "wokwi-mosfet-irf540",
+   "x": 420,
+   "y": 250,
+   "properties": {}
+  },
+  {
+   "id": "RG",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 300,
+   "y": 300,
+   "properties": {
+    "value": "100"
+   }
+  },
+  {
+   "id": "RGP",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 360,
+   "y": 400,
+   "properties": {
+    "value": "100k"
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "V1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "M1",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "M1",
+    "pinName": "-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "Q1",
+    "pinName": "D",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "M1",
+    "pinName": "+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "M1",
+    "pinName": "-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "Q1",
+    "pinName": "S",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "9",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "RG",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "RG",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "Q1",
+    "pinName": "G",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "Q1",
+    "pinName": "G",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "RGP",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w10",
+   "start": {
+    "componentId": "RGP",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.3",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

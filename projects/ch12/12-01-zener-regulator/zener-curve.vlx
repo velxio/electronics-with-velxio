@@ -1,0 +1,169 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "12.1 The curve of a Zener diode",
+ "exportedAt": "2026-11-30T15:15:47+00:00",
+ "boards": [],
+ "fileGroups": {},
+ "components": [
+  {
+   "id": "V1",
+   "metadataId": "power-supply",
+   "type": "power-supply",
+   "x": 60,
+   "y": 200,
+   "properties": {
+    "mode": "dc",
+    "voltage": 10,
+    "currentLimit": 1,
+    "frequency": 50
+   }
+  },
+  {
+   "id": "R1",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 250,
+   "y": 100,
+   "properties": {
+    "value": "47",
+    "power": 2
+   }
+  },
+  {
+   "id": "A1",
+   "metadataId": "instr-ammeter",
+   "type": "velxio-instr-ammeter",
+   "x": 420,
+   "y": 180,
+   "properties": {}
+  },
+  {
+   "id": "D1",
+   "metadataId": "zener-1n4733",
+   "type": "wokwi-zener-1n4733",
+   "x": 430,
+   "y": 300,
+   "properties": {}
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 600,
+   "y": 260,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "V1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "A1",
+    "pinName": "A+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "A1",
+    "pinName": "A-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": null
+}

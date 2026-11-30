@@ -1,0 +1,7 @@
+line,bytes_with_CRLF
+GET / HTTP/1.1,16
+Host: example.com,19
+User-Agent: ESP32HTTPClient,29
+Connection: keep-alive,24
+"Accept-Encoding: identity;q=1,chunked;q=0.1,*;q=0",51
+,2

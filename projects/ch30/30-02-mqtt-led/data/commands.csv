@@ -1,0 +1,7 @@
+payload,after_trim,ledOn,published_state
+'on',on,1,on
+'off',off,0,off
+'ON',ON,0,off
+'on\n',on,1,on
+'blink',blink,1,on
+'',,1,on

@@ -1,0 +1,5 @@
+cells,V_V,I_mA
+1 cell,1.500,0.006
+2 cells,2.998,7.903
+3 cells,4.492,17.630
+"3 cells, no load",4.500,0.000

@@ -1,0 +1,9 @@
+code,name,meaning
+255,WL_NO_SHIELD,the radio is off
+0,WL_IDLE_STATUS,"associated, waiting for an IP"
+1,WL_NO_SSID_AVAIL,the network was not found
+2,WL_SCAN_COMPLETED,a scan ended
+3,WL_CONNECTED,associated and holding an IP
+4,WL_CONNECT_FAILED,joining failed
+5,WL_CONNECTION_LOST,the link was lost
+6,WL_DISCONNECTED,"radio on, not joined"

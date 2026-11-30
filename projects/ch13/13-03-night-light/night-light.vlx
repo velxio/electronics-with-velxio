@@ -1,0 +1,452 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "13.3 A night light with an LDR and two transistors",
+ "exportedAt": "2026-11-30T14:51:42+00:00",
+ "boards": [],
+ "fileGroups": {},
+ "components": [
+  {
+   "id": "V1",
+   "metadataId": "power-supply",
+   "type": "power-supply",
+   "x": 60,
+   "y": 200,
+   "properties": {
+    "voltage": 5,
+    "mode": "dc",
+    "currentLimit": 1,
+    "frequency": 50
+   }
+  },
+  {
+   "id": "L1",
+   "metadataId": "photoresistor-sensor",
+   "type": "wokwi-photoresistor-sensor",
+   "x": 160,
+   "y": 320,
+   "properties": {
+    "lux": 20,
+    "rl10": 6,
+    "gamma": 0.5
+   }
+  },
+  {
+   "id": "R1",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 280,
+   "y": 320,
+   "properties": {
+    "value": "10k"
+   }
+  },
+  {
+   "id": "Q1",
+   "metadataId": "bjt-2n2222",
+   "type": "wokwi-bjt-2n2222",
+   "x": 380,
+   "y": 300,
+   "properties": {}
+  },
+  {
+   "id": "R2",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 380,
+   "y": 140,
+   "properties": {
+    "value": "10k"
+   }
+  },
+  {
+   "id": "Q2",
+   "metadataId": "bjt-2n2222",
+   "type": "wokwi-bjt-2n2222",
+   "x": 560,
+   "y": 240,
+   "properties": {}
+  },
+  {
+   "id": "R4",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 520,
+   "y": 400,
+   "properties": {
+    "value": "10k"
+   }
+  },
+  {
+   "id": "R3",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 460,
+   "y": 40,
+   "properties": {
+    "value": "220"
+   }
+  },
+  {
+   "id": "D1",
+   "metadataId": "led",
+   "type": "wokwi-led",
+   "x": 560,
+   "y": 40,
+   "properties": {
+    "color": "yellow"
+   }
+  },
+  {
+   "id": "A1",
+   "metadataId": "instr-ammeter",
+   "type": "velxio-instr-ammeter",
+   "x": 560,
+   "y": 130,
+   "properties": {}
+  },
+  {
+   "id": "VM1",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 240,
+   "y": 440,
+   "properties": {}
+  },
+  {
+   "id": "VM2",
+   "metadataId": "instr-voltmeter",
+   "type": "velxio-instr-voltmeter",
+   "x": 640,
+   "y": 420,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "V1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R3",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "V1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R2",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "V1",
+    "pinName": "SIG",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "L1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#d32f2f",
+   "signalType": "power-vcc"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "L1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "L1",
+    "pinName": "AO",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "Q1",
+    "pinName": "B",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "R2",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "Q1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "Q1",
+    "pinName": "E",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "Q2",
+    "pinName": "B",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "Q2",
+    "pinName": "B",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R4",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w10",
+   "start": {
+    "componentId": "R4",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w11",
+   "start": {
+    "componentId": "Q2",
+    "pinName": "E",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w12",
+   "start": {
+    "componentId": "R3",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w13",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "A1",
+    "pinName": "A+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w14",
+   "start": {
+    "componentId": "A1",
+    "pinName": "A-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "Q2",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w15",
+   "start": {
+    "componentId": "L1",
+    "pinName": "AO",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w16",
+   "start": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM1",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w17",
+   "start": {
+    "componentId": "Q2",
+    "pinName": "B",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w18",
+   "start": {
+    "componentId": "V1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "VM2",
+    "pinName": "V-",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": null
+}

@@ -1,0 +1,205 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "26.2 Text on an LCD",
+ "exportedAt": "2026-11-30T15:20:06+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino",
+   "libraries": [
+    "LiquidCrystal"
+   ]
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// LiquidCrystal Library - Hello World\n// Demonstrates the use a 20x4 LCD display\n\n#include <LiquidCrystal.h>\n\n// initialize the library by associating any needed LCD interface pin\n// with the arduino pin number it is connected to\nconst int rs = 12, en = 11, d4 = 5, d5 = 4, d6 = 3, d7 = 2;\nLiquidCrystal lcd(rs, en, d4, d5, d6, d7);\n\nvoid setup() {\n  // set up the LCD's number of columns and rows:\n  lcd.begin(20, 4);\n  // Print a message to the LCD.\n  lcd.print(\"Hello, Arduino!\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"Velxio Emulator\");\n  lcd.setCursor(0, 2);\n  lcd.print(\"LCD 2004 Test\");\n}\n\nvoid loop() {\n  // set the cursor to column 0, line 3\n  lcd.setCursor(0, 3);\n  // print the number of seconds since reset:\n  lcd.print(\"Uptime: \");\n  lcd.print(millis() / 1000);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "LCD1",
+   "metadataId": "lcd2004",
+   "type": "wokwi-lcd2004",
+   "x": 420,
+   "y": 60,
+   "properties": {
+    "pins": "full"
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "12",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "RS",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "11",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "E",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "D4",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "4",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "D5",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "D6",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "D7",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "VDD",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "VSS",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w9",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "RW",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

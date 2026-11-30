@@ -1,0 +1,116 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "30.1 Publishing data over MQTT",
+ "exportedAt": "2026-11-30T15:21:37+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino",
+   "libraries": [
+    "PubSubClient",
+    "Adafruit BMP280 Library",
+    "Adafruit Unified Sensor",
+    "Adafruit BusIO"
+   ]
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// Weather station over MQTT: every 10 s it publishes the BMP280's readings,\n// and a status that the broker turns to \"offline\" if the board vanishes.\n#include <WiFi.h>\n#include <PubSubClient.h>\n#include <Adafruit_BMP280.h>\n#define CODE \"ab12\"                 // change ab12 to a code of your own\n#define ROOT \"velxio-book/\" CODE    // the start of every topic\nWiFiClient net;\nPubSubClient mqtt(net);\nAdafruit_BMP280 bmp;\nunsigned long last = 0;             // when the last reading went out\n\nvoid setup() {\n  Serial.begin(115200);\n  bmp.begin(0x76);                  // the BMP280, at address 0x76\n  WiFi.begin(\"Velxio-GUEST\");       // Velxio's open network\n  while (WiFi.status() != WL_CONNECTED) delay(300);\n  Serial.println(\"WiFi: \" + WiFi.localIP().toString());\n  mqtt.setServer(\"broker.hivemq.com\", 1883);   // a public test broker\n}\n\nvoid loop() {\n  if (!mqtt.connected()) {\n    if (mqtt.connect(\"velxio-\" CODE \"-station\",           // the client ID\n                     ROOT \"/status\", 1, true, \"offline\"))  // the last will\n      mqtt.publish(ROOT \"/status\", \"online\", true);        // retained\n    Serial.printf(\"MQTT: state %d\\n\", mqtt.state());\n    if (!mqtt.connected()) delay(2000);\n  }\n  mqtt.loop();                      // keep-alive, and anything incoming\n  if (millis() - last < 10000 || !mqtt.connected()) return;\n  last = millis();\n  String t = String(bmp.readTemperature(), 2);\n  String p = String(bmp.readPressure() / 100.0, 2);\n  String json = \"{\\\"t\\\":\" + t + \",\\\"p\\\":\" + p + \"}\";\n  mqtt.publish(ROOT \"/weather/temperature\", t.c_str(), true);\n  mqtt.publish(ROOT \"/weather/pressure\", p.c_str(), true);\n  mqtt.publish(ROOT \"/weather/json\", json.c_str());\n  Serial.println(\"TX \" + json);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "BMP1",
+   "metadataId": "bmp280",
+   "type": "velxio-bmp280",
+   "x": 320,
+   "y": 110,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "3V3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "21",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "SDA",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "22",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "SCL",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  }
+ ],
+ "activeBoardId": "esp32"
+}

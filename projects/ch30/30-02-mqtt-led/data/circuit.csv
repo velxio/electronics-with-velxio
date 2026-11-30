@@ -1,0 +1,8 @@
+case,value,unit
+GPIO 4 high: A1,6.793478e-03,A
+GPIO 4 high: LED voltage,1.80543,V
+GPIO 4 low: A1,-8.113094e-38,A
+S1 released: GPIO 18,3.285069e+00,V
+S1 released: pull-up current,3.285408e-09,A
+S1 pressed: GPIO 18,8.066665e-07,V
+S1 pressed: pull-up current,7.333332e-05,A

@@ -1,0 +1,28 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "29.1 Scanning for Wi-Fi networks",
+ "exportedAt": "2026-11-30T14:21:20+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// Scanning for Wi-Fi networks, adapted from the gallery's \"ESP32 WiFi Scan\".\n// Lists every network the radio hears, then scans again every 10 seconds.\n#include <WiFi.h>\n\nunsigned long last = 0;          // when the last scan started\n\nvoid scan() {\n  Serial.println(\"Scanning...\");\n  unsigned long t0 = millis();\n  int n = WiFi.scanNetworks();   // listens on one channel after another\n  Serial.printf(\"%d networks in %lu ms\\n\", n, millis() - t0);\n  Serial.println(\" #  SSID                ch  RSSI  security\");\n  for (int i = 0; i < n; i++) {\n    Serial.printf(\"%2d  %-18s  %2d  %4d  %s\\n\", i + 1, WiFi.SSID(i).c_str(),\n                  (int)WiFi.channel(i), (int)WiFi.RSSI(i),\n                  WiFi.encryptionType(i) == WIFI_AUTH_OPEN ? \"open\" : \"encrypted\");\n  }\n  WiFi.scanDelete();             // free the memory the list took\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);           // a station: it listens and can join\n  WiFi.disconnect();             // but it joins nothing yet\n  delay(100);\n  scan();\n  last = millis();\n}\n\nvoid loop() {\n  if (millis() - last >= 10000) { // every 10 s, without delay()\n    last = millis();\n    scan();\n  }\n}\n"
+   }
+  ]
+ },
+ "components": [],
+ "wires": [],
+ "activeBoardId": "esp32"
+}

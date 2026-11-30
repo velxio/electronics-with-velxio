@@ -1,0 +1,130 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "29.3 A web server that switches an LED",
+ "exportedAt": "2026-11-30T14:21:21+00:00",
+ "boards": [
+  {
+   "id": "esp32",
+   "name": "ESP32 DevKit V1",
+   "boardKind": "esp32",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-esp32",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-esp32": [
+   {
+    "name": "sketch.ino",
+    "content": "// A web server that switches an LED (from the gallery's \"ESP32 HTTP Server\").\n#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* ssid = \"Velxio-GUEST\";   // Velxio's open network\nconst char* password = \"\";           // an open network has no password\nconst int LED = 4;                   // GPIO 4 -> R1 -> D1 -> GND\nbool ledOn = false;                  // the state the page reports\nWebServer server(80);                // HTTP listens on port 80\n\nvoid sendPage() {                    // the answer to every route: 200 OK\n  String html = \"<html><body><h1>The LED is \";\n  html += ledOn ? \"ON\" : \"OFF\";\n  html += \"</h1><p><a href=\\\"on\\\">Turn on</a> | \";\n  html += \"<a href=\\\"off\\\">Turn off</a></p></body></html>\";\n  server.send(200, \"text/html\", html);\n  Serial.printf(\"%s from %s: 200, %d bytes\\n\", server.uri().c_str(),\n                server.client().remoteIP().toString().c_str(), (int)html.length());\n}\n\nvoid turnOn()   { ledOn = true;  digitalWrite(LED, HIGH); sendPage(); }\nvoid turnOff()  { ledOn = false; digitalWrite(LED, LOW);  sendPage(); }\nvoid notFound() { server.send(404, \"text/plain\", \"Not found\"); }\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED, OUTPUT);\n  WiFi.begin(ssid, password);\n  while (WiFi.status() != WL_CONNECTED) delay(250);\n  server.on(\"/\", sendPage);          // a route: a path and its handler\n  server.on(\"/on\", turnOn);\n  server.on(\"/off\", turnOff);\n  server.onNotFound(notFound);       // any other path: 404 Not Found\n  server.begin();\n  Serial.printf(\"Server ready: http://%s/\\n\", WiFi.localIP().toString().c_str());\n}\n\nvoid loop() {\n  server.handleClient();             // answer a request if one is waiting\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "A1",
+   "metadataId": "instr-ammeter",
+   "type": "velxio-instr-ammeter",
+   "x": 300,
+   "y": 60,
+   "properties": {}
+  },
+  {
+   "id": "R1",
+   "metadataId": "resistor",
+   "type": "wokwi-resistor",
+   "x": 420,
+   "y": 120,
+   "properties": {
+    "value": "220"
+   }
+  },
+  {
+   "id": "D1",
+   "metadataId": "led",
+   "type": "wokwi-led",
+   "x": 540,
+   "y": 200,
+   "properties": {
+    "color": "red"
+   }
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "esp32",
+    "pinName": "4",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "A1",
+    "pinName": "A+",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "A1",
+    "pinName": "A-",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "R1",
+    "pinName": "1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "R1",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "D1",
+    "pinName": "A",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "D1",
+    "pinName": "C",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "esp32",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": "esp32"
+}

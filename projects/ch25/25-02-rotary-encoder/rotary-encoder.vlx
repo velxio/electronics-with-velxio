@@ -1,0 +1,128 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "25.2 A rotary encoder with interrupts",
+ "exportedAt": "2026-11-30T15:16:58+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino"
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// KY-040 rotary encoder counted by an interrupt\nconst int CLK = 2;        // output A; pin 2 is interrupt INT0\nconst int DT = 3;         // output B\nconst int SW = 4;         // the shaft's switch, LOW while pressed\nvolatile int count = 0;   // changed by the interrupt, read by loop()\nint shown = 0;            // the last count we printed\n\nvoid onClk() {            // runs at every rising edge of CLK\n  if (digitalRead(DT) == LOW) count++;   // DT still low: clockwise\n  else count--;                          // DT already high: counterclockwise\n}\n\nvoid setup() {\n  pinMode(CLK, INPUT_PULLUP);\n  pinMode(DT, INPUT_PULLUP);\n  pinMode(SW, INPUT_PULLUP);\n  Serial.begin(115200);\n  Serial.println(\"KY-040 ready\");\n  attachInterrupt(digitalPinToInterrupt(CLK), onClk, RISING);\n}\n\nvoid loop() {\n  noInterrupts();         // copy count while the interrupt cannot change it\n  int now = count;\n  interrupts();\n  if (now != shown) {\n    shown = now;\n    Serial.print(\"position: \");\n    Serial.println(now);\n  }\n  if (digitalRead(SW) == LOW) {   // a press on the shaft starts again from 0\n    noInterrupts();\n    count = 0;\n    interrupts();\n  }\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "enc1",
+   "metadataId": "ky-040",
+   "type": "wokwi-ky-040",
+   "x": 380,
+   "y": 90,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "enc1",
+    "pinName": "CLK",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "2",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "enc1",
+    "pinName": "DT",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "3",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "enc1",
+    "pinName": "SW",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "4",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "enc1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "enc1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.1",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

@@ -1,0 +1,4 @@
+instrument,shown
+A1,DC 0 nA
+VM1,rms 3.525 V | pp 35.25 mV | dc 3.525 V
+D1 brightness,1.01e-04 (dark)

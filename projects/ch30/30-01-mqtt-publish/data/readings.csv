@@ -1,0 +1,4 @@
+panel,temperature_C,pressure_hPa,raw_T,raw_P,printed_t,printed_p,json
+at start,24.0,1013.25,516424,410281,24.00,1013.25,"{""t"":24.00,""p"":1013.25}"
+Temperature slider at 30,30.0,1013.25,535584,415642,30.00,1013.25,"{""t"":30.00,""p"":1013.25}"
+Pressure slider at 1000,30.0,1000.0,535584,423259,30.00,1000.00,"{""t"":30.00,""p"":1000.00}"

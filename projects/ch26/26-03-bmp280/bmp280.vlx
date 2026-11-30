@@ -1,0 +1,196 @@
+{
+ "format": "velxio-project",
+ "version": 1,
+ "name": "26.3 Reading a BMP280",
+ "exportedAt": "2026-11-30T15:20:07+00:00",
+ "boards": [
+  {
+   "id": "arduino-uno",
+   "name": "Arduino Uno",
+   "boardKind": "arduino-uno",
+   "x": 40,
+   "y": 40,
+   "activeFileGroupId": "group-arduino-uno",
+   "languageMode": "arduino",
+   "libraries": [
+    "Adafruit BMP280 Library",
+    "Adafruit Unified Sensor",
+    "Adafruit BusIO",
+    "LiquidCrystal I2C"
+   ]
+  }
+ ],
+ "fileGroups": {
+  "group-arduino-uno": [
+   {
+    "name": "sketch.ino",
+    "content": "// Weather station: a BMP280 sensor and an LCD share the I2C bus.\n// Every 2 s it reads temperature and pressure and shows them\n// on the LCD and on the serial monitor.\n\n#include <Wire.h>\n#include <Adafruit_BMP280.h>\n#include <LiquidCrystal_I2C.h>\n\nAdafruit_BMP280 bmp;                   // the sensor, at address 0x76\nLiquidCrystal_I2C lcd(0x27, 16, 2);    // the LCD's backpack, at 0x27\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.init();                          // starts the I2C bus too\n  lcd.backlight();\n  if (!bmp.begin(0x76)) {              // reads the chip ID: 0x58\n    Serial.println(\"No BMP280 at 0x76: check SDA and SCL.\");\n    lcd.print(\"No BMP280!\");\n    while (true) {}                    // stop here\n  }\n}\n\nvoid loop() {\n  float t = bmp.readTemperature();       // degrees Celsius\n  float p = bmp.readPressure() / 100.0;  // pascals to hectopascals\n  float h = bmp.readAltitude(1013.25);   // meters, from sea-level pressure\n  Serial.print(t, 2);\n  Serial.print(\" C, \");\n  Serial.print(p, 2);\n  Serial.print(\" hPa, \");\n  Serial.print(h, 1);\n  Serial.println(\" m\");\n  lcd.setCursor(0, 0);                   // column 0, row 0\n  lcd.print(\"T: \" + String(t, 2) + \" C  \");\n  lcd.setCursor(0, 1);\n  lcd.print(\"P: \" + String(p, 2) + \" hPa \");\n  delay(2000);\n}\n"
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "LCD1",
+   "metadataId": "lcd1602-i2c",
+   "type": "wokwi-lcd1602-i2c",
+   "x": 420,
+   "y": 0,
+   "properties": {}
+  },
+  {
+   "id": "BMP1",
+   "metadataId": "bmp280",
+   "type": "velxio-bmp280",
+   "x": 460,
+   "y": 190,
+   "properties": {}
+  }
+ ],
+ "wires": [
+  {
+   "id": "w1",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "A4",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "SDA",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w2",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "A5",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "SCL",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w3",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "3.3V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w4",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.3",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "BMP1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  },
+  {
+   "id": "w5",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "A4",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "SDA",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w6",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "A5",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "SCL",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w7",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "5V",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "VCC",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#1565c0",
+   "signalType": "analog"
+  },
+  {
+   "id": "w8",
+   "start": {
+    "componentId": "arduino-uno",
+    "pinName": "GND.2",
+    "x": 0,
+    "y": 0
+   },
+   "end": {
+    "componentId": "LCD1",
+    "pinName": "GND",
+    "x": 0,
+    "y": 0
+   },
+   "waypoints": [],
+   "color": "#212121",
+   "signalType": "power-gnd"
+  }
+ ],
+ "activeBoardId": "arduino-uno"
+}

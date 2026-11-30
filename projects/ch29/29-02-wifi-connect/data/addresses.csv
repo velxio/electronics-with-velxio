@@ -1,0 +1,9 @@
+item,velxio_dev_in_browser,server_side_qemu
+IP address,10.13.37.42,192.168.4.15
+subnet mask,255.255.255.0,255.255.255.0
+gateway,10.13.37.1,192.168.4.2
+DNS server,10.13.37.1,192.168.4.3
+lease (s),7200,
+network joined,Velxio-GUEST (channel 6),Velxio-GUEST (channel 6)
+BSSID,42:13:37:55:AA:01,42:13:37:55:AA:01
+board MAC,24:0A:C4:00:01:10,24:0A:C4:00:01:10

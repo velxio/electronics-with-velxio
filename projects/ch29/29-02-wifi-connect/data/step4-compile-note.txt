@@ -1,0 +1,2 @@
+Step 4, ssid = "MyHomeNetwork": the board joins Velxio-GUEST (channel 6), and a fresh build's Output console prints:
+[velxio] SSID "MyHomeNetwork" is not part of the emulated network; this build connects to "Velxio-GUEST" instead (open, no password)

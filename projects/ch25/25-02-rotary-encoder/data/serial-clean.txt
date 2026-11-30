@@ -1,0 +1,12 @@
+KY-040 ready
+position: 1
+position: 2
+position: 3
+position: 4
+position: 5
+position: 4
+position: 3
+position: 2
+position: 0
+position: 1
+position: 2

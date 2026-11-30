@@ -1,0 +1,10 @@
+step,action,Sbar,Rbar,Q,Qbar
+1,import the project,1,1,0,1
+2,SS on,0,1,1,0
+3,SS off,1,1,1,0
+4,SR on,1,0,0,1
+5,SR off,1,1,0,1
+6,SS on,0,1,1,0
+7,SR on as well,0,0,1,1
+8,SS off,1,0,0,1
+9,SR off,1,1,0,1

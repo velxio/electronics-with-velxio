@@ -1,0 +1,13 @@
+2000 ms: 500 lux, 25.0 C, 1013.25 hPa
+4000 ms: 500 lux, 25.0 C, 1013.25 hPa
+Web page: http://10.13.37.42/
+MQTT: connected
+6000 ms: 500 lux, 25.0 C, 1013.25 hPa
+8000 ms: 500 lux, 25.0 C, 1013.25 hPa
+10000 ms: 500 lux, 25.0 C, 1013.25 hPa
+  velxio-book/ab12/weather/temperature 25.0
+  velxio-book/ab12/weather/light 500
+  velxio-book/ab12/weather/pressure 1013.25
+12000 ms: 500 lux, 25.0 C, 1013.25 hPa
+
+(Each time is the pass of loop() that ran the task, a few ms after 2000, 4000, ...; the address is the one velxio.dev's in-browser network lends, 192.168.4.15 on the server-side engine; the boot messages of the ESP32 come first.)

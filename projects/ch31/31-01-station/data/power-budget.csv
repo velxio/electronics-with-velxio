@@ -1,0 +1,14 @@
+part,current_mA,source
+"ESP32 module, Wi-Fi joined, CPU at 240 MHz",68.000,"datasheet, modem sleep at 240 MHz: 30-68 mA"
+"OLED1, a few lines of text",8.000,typical 0.96-inch SSD1306 module
+"BMP1, normal mode, 16 samples",0.700,datasheet: 0.72 mA while measuring
+"L1 and T1, dividers",0.454,"Velxio's engine, 500 lux and 25 °C"
+L1's LED and comparator (real module),2.000,"typical, not in Velxio's model"
+DevKit: regulator's quiescent current,5.000,AMS1117 datasheet: 5 mA typical
+DevKit: power LED,1.500,"red LED, 1 kOhm, from 3.3 V"
+"total, awake",85.654,sum
+"deep sleep, bare module: average over 600 s",0.6885,"awake 4 s at 100 mA, asleep 596 s at 0.022 mA"
+"deep sleep, DevKit: average over 600 s",7.1452,"awake 4 s at 100 mA, asleep 596 s at 6.522 mA"
+"battery life, 2500 mAh, always awake",29.2 h,1.2 days
+"battery life, 2500 mAh, deep sleep, bare module",3631.0 h,151.3 days
+"battery life, 2500 mAh, deep sleep, DevKit",349.9 h,14.6 days

@@ -1,0 +1,6 @@
+interrupt,response_us
+"INT0, pin 2 falling -> pin 13",10.625
+"INT0, pin 2 falling -> pin 13",10.563
+"INT1, pin 3 rising -> pin 12",10.625
+"PCINT20, pin 4 any edge -> pin 11",1.437
+"PCINT20, pin 4 any edge -> pin 11",1.562
