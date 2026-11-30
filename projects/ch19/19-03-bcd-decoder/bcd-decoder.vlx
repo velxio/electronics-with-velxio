@@ -417,7 +417,8 @@
    },
    "waypoints": [],
    "color": "#d32f2f",
-   "signalType": "power-vcc"
+   "signalType": "power-vcc",
+   "autoRouted": true
   },
   {
    "id": "w2",
@@ -435,7 +436,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w3",
@@ -453,7 +455,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w4",
@@ -471,7 +474,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w5",
@@ -489,7 +493,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w6",
@@ -507,7 +512,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w7",
@@ -525,7 +531,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w8",
@@ -543,7 +550,8 @@
    },
    "waypoints": [],
    "color": "#d32f2f",
-   "signalType": "power-vcc"
+   "signalType": "power-vcc",
+   "autoRouted": true
   },
   {
    "id": "w9",
@@ -561,7 +569,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w10",
@@ -579,7 +588,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w11",
@@ -597,7 +607,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w12",
@@ -615,7 +626,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w13",
@@ -633,7 +645,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w14",
@@ -651,7 +664,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w15",
@@ -669,7 +683,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w16",
@@ -687,7 +702,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w17",
@@ -705,7 +721,8 @@
    },
    "waypoints": [],
    "color": "#d32f2f",
-   "signalType": "power-vcc"
+   "signalType": "power-vcc",
+   "autoRouted": true
   },
   {
    "id": "w18",
@@ -723,7 +740,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w19",
@@ -741,7 +759,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w20",
@@ -759,7 +778,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w21",
@@ -777,7 +797,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w22",
@@ -795,7 +816,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w23",
@@ -813,7 +835,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w24",
@@ -831,7 +854,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w25",
@@ -849,7 +873,8 @@
    },
    "waypoints": [],
    "color": "#d32f2f",
-   "signalType": "power-vcc"
+   "signalType": "power-vcc",
+   "autoRouted": true
   },
   {
    "id": "w26",
@@ -867,7 +892,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w27",
@@ -885,7 +911,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w28",
@@ -903,7 +930,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w29",
@@ -921,7 +949,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w30",
@@ -939,7 +968,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w31",
@@ -957,7 +987,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w32",
@@ -975,7 +1006,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w33",
@@ -993,7 +1025,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w34",
@@ -1011,7 +1044,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w35",
@@ -1029,7 +1063,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w36",
@@ -1047,7 +1082,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w37",
@@ -1065,7 +1101,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w38",
@@ -1083,7 +1120,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w39",
@@ -1101,7 +1139,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w40",
@@ -1119,7 +1158,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w41",
@@ -1137,7 +1177,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w42",
@@ -1155,7 +1196,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w43",
@@ -1173,7 +1215,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w44",
@@ -1191,7 +1234,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w45",
@@ -1209,7 +1253,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w46",
@@ -1227,7 +1272,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w47",
@@ -1245,7 +1291,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w48",
@@ -1263,7 +1310,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w49",
@@ -1281,7 +1329,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w50",
@@ -1299,7 +1348,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w51",
@@ -1317,7 +1367,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w52",
@@ -1335,7 +1386,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w53",
@@ -1353,7 +1405,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w54",
@@ -1371,7 +1424,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w55",
@@ -1389,7 +1443,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w56",
@@ -1407,7 +1462,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w57",
@@ -1425,7 +1481,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w58",
@@ -1443,7 +1500,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w59",
@@ -1461,7 +1519,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w60",
@@ -1479,7 +1538,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w61",
@@ -1497,7 +1557,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w62",
@@ -1515,7 +1576,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w63",
@@ -1533,7 +1595,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w64",
@@ -1551,7 +1614,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w65",
@@ -1569,7 +1633,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w66",
@@ -1587,7 +1652,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w67",
@@ -1605,7 +1671,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w68",
@@ -1623,7 +1690,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w69",
@@ -1641,7 +1709,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w70",
@@ -1659,7 +1728,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w71",
@@ -1677,7 +1747,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w72",
@@ -1695,7 +1766,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w73",
@@ -1713,7 +1785,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w74",
@@ -1731,7 +1804,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w75",
@@ -1749,7 +1823,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w76",
@@ -1767,7 +1842,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w77",
@@ -1785,7 +1861,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w78",
@@ -1803,7 +1880,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w79",
@@ -1821,7 +1899,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w80",
@@ -1839,7 +1918,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w81",
@@ -1857,7 +1937,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   }
  ],
  "activeBoardId": null

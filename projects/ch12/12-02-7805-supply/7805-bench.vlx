@@ -88,7 +88,8 @@
    },
    "waypoints": [],
    "color": "#d32f2f",
-   "signalType": "power-vcc"
+   "signalType": "power-vcc",
+   "autoRouted": true
   },
   {
    "id": "w2",
@@ -106,7 +107,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w3",
@@ -124,7 +126,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w4",
@@ -142,7 +145,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w5",
@@ -160,7 +164,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w6",
@@ -178,7 +183,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w7",
@@ -196,7 +202,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w8",
@@ -214,7 +221,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w9",
@@ -232,7 +240,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w10",
@@ -250,7 +259,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   }
  ],
  "activeBoardId": null

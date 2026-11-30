@@ -51,7 +51,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w2",
@@ -69,7 +70,8 @@
    },
    "waypoints": [],
    "color": "#212121",
-   "signalType": "power-gnd"
+   "signalType": "power-gnd",
+   "autoRouted": true
   },
   {
    "id": "w3",
@@ -87,7 +89,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   }
  ],
  "activeBoardId": "arduino-uno"

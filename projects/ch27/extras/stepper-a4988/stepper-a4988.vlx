@@ -57,7 +57,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w2",
@@ -75,7 +76,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w3",
@@ -93,7 +95,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w4",
@@ -111,7 +114,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w5",
@@ -129,7 +133,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   },
   {
    "id": "w6",
@@ -147,7 +152,8 @@
    },
    "waypoints": [],
    "color": "#1565c0",
-   "signalType": "analog"
+   "signalType": "analog",
+   "autoRouted": true
   }
  ],
  "activeBoardId": "arduino-uno"
