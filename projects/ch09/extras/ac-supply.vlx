@@ -2,7 +2,7 @@
  "format": "velxio-project",
  "version": 1,
  "name": "9 A 50 Hz sine from the power supply",
- "exportedAt": "2026-11-30T15:56:37+00:00",
+ "exportedAt": "2026-12-06T04:16:45+00:00",
  "boards": [],
  "fileGroups": {},
  "components": [
@@ -54,9 +54,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#d32f2f",
-   "signalType": "power-vcc",
-   "autoRouted": true
+   "signalType": "power-vcc"
   },
   {
    "id": "w2",
@@ -73,9 +73,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   },
   {
    "id": "w3",
@@ -92,9 +92,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w4",
@@ -111,9 +111,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   }
  ],
  "activeBoardId": null

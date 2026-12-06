@@ -2,7 +2,7 @@
  "format": "velxio-project",
  "version": 1,
  "name": "29.3 A web server that switches an LED",
- "exportedAt": "2026-11-30T14:21:21+00:00",
+ "exportedAt": "2026-12-06T03:02:55+00:00",
  "boards": [
   {
    "id": "esp32",
@@ -68,9 +68,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w2",
@@ -87,9 +87,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w3",
@@ -106,9 +106,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w4",
@@ -125,9 +125,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   }
  ],
  "activeBoardId": "esp32"

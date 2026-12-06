@@ -2,7 +2,7 @@
  "format": "velxio-project",
  "version": 1,
  "name": "1.1 Light an LED from a battery",
- "exportedAt": "2026-11-30T15:39:59+00:00",
+ "exportedAt": "2026-12-06T03:55:54+00:00",
  "boards": [],
  "fileGroups": {},
  "components": [
@@ -51,9 +51,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#d32f2f",
-   "signalType": "power-vcc",
-   "autoRouted": true
+   "signalType": "power-vcc"
   },
   {
    "id": "w2",
@@ -70,9 +70,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w3",
@@ -89,9 +89,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   }
  ],
  "activeBoardId": null

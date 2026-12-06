@@ -2,7 +2,7 @@
  "format": "velxio-project",
  "version": 1,
  "name": "11.1 Half-wave rectifier",
- "exportedAt": "2026-11-30T14:49:24+00:00",
+ "exportedAt": "2026-12-06T04:16:31+00:00",
  "boards": [],
  "fileGroups": {},
  "components": [
@@ -78,9 +78,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#d32f2f",
-   "signalType": "power-vcc",
-   "autoRouted": true
+   "signalType": "power-vcc"
   },
   {
    "id": "w2",
@@ -97,9 +97,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w3",
@@ -116,9 +116,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w4",
@@ -135,9 +135,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   },
   {
    "id": "w5",
@@ -154,9 +154,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w6",
@@ -173,9 +173,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   },
   {
    "id": "w7",
@@ -192,9 +192,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w8",
@@ -211,9 +211,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   }
  ],
  "activeBoardId": null

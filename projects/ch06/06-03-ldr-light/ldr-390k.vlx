@@ -2,7 +2,7 @@
  "format": "velxio-project",
  "version": 1,
  "name": "6.3 An LDR divider with a 390 kΩ resistor",
- "exportedAt": "2026-11-30T14:14:49+00:00",
+ "exportedAt": "2026-12-06T03:42:55+00:00",
  "boards": [],
  "fileGroups": {},
  "components": [
@@ -55,9 +55,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#d32f2f",
-   "signalType": "power-vcc",
-   "autoRouted": true
+   "signalType": "power-vcc"
   },
   {
    "id": "w2",
@@ -74,9 +74,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   },
   {
    "id": "w3",
@@ -93,9 +93,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#1565c0",
-   "signalType": "analog",
-   "autoRouted": true
+   "signalType": "analog"
   },
   {
    "id": "w4",
@@ -112,9 +112,9 @@
     "y": 0
    },
    "waypoints": [],
+   "autoRouted": true,
    "color": "#212121",
-   "signalType": "power-gnd",
-   "autoRouted": true
+   "signalType": "power-gnd"
   }
  ],
  "activeBoardId": null
