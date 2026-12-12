@@ -9,7 +9,7 @@ PubSubClient mqtt(net);                    // MQTT on top of it
 void mqttCheck() {                         // every RETRY_MS
   if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;
   mqtt.setServer("broker.hivemq.com", 1883);
-  mqtt.setSocketTimeout(2);                // wait 2 s at most, not 15
+  mqtt.setSocketTimeout(8);                // wait 8 s at most, not 15
   if (mqtt.connect("velxio-" CODE "-station",              // the client ID
                    ROOT "/status", 1, true, "offline")) {   // the last will
     mqtt.publish(ROOT "/status", "online", true);
